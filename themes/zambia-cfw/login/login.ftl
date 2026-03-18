@@ -315,7 +315,7 @@
     .cfw-footer-contacts { flex-direction:column !important; gap:6px !important; }
   }
 
-  /* Mobile — hide hero, full-width card */
+  /* Mobile — compact hero + full-width card */
   @media(max-width:600px){
     .cfw-header {
       height:auto !important; min-height:56px !important;
@@ -324,13 +324,24 @@
     .cfw-header-logo { height:34px !important; }
     .cfw-header-text { font-size:12px !important; line-height:1.4 !important; }
 
-    /* Hide hero on small phones */
-    .cfw-hero { display:none !important; }
+    /* Show hero compactly on mobile */
+    .cfw-hero {
+      display:flex !important;
+      flex:none !important; width:100% !important;
+      padding:20px 16px 12px !important;
+    }
+    .cfw-hero-title { font-size:28px !important; margin-bottom:4px !important; }
+    .cfw-hero-tagline { font-size:12px !important; margin-bottom:6px !important; }
+    .cfw-hero-image { width:160px !important; height:108px !important; }
+    .cfw-hero-image-wrap { margin:4px 0 8px !important; }
+    .cfw-hero-image-wrap::before { width:190px !important; height:130px !important; }
+    .cfw-hero-image-wrap::after { width:160px !important; height:100px !important; }
+    .cfw-hero-desc { font-size:11px !important; max-width:100% !important; margin-top:4px !important; }
 
     .cfw-form-side, .cfw-login-side {
-      padding:16px 14px 20px !important;
-      min-height:calc(100vh - 56px - 48px) !important;
-      justify-content:center !important;
+      padding:12px 14px 20px !important;
+      min-height:auto !important;
+      justify-content:flex-start !important;
     }
     .cfw-card {
       border-radius:20px !important;
