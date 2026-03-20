@@ -225,8 +225,6 @@
         <div class="cfw-card-icon">
           <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
         </div>
-        <div class="cfw-card-heading">${msg("infoHeader")}</div>
-
         <div class="cfw-info" style="margin-top:10px;text-align:center;">
           <#if message?has_content>${kcSanitize(message.summary)?no_esc}</#if>
         </div>
@@ -239,18 +237,10 @@
           </ul>
         </#if>
 
-        <#if skipLink??>
-        <#elseif pageRedirectUri?has_content>
-          <a href="${pageRedirectUri}" class="cfw-btn" style="margin-top:10px;text-decoration:none;">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
-            ${msg("backToApplication")}
-          </a>
-        <#elseif actionUri?has_content>
-          <a href="${actionUri}" class="cfw-btn" style="margin-top:10px;text-decoration:none;">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-            ${msg("proceedWithAction")}
-          </a>
-        </#if>
+        <a href="https://cashforwork.grz.gov.zm" class="cfw-btn" style="margin-top:10px;text-decoration:none;">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+          Go to Login
+        </a>
 
         <div class="cfw-card-footer">Need support? <a href="mailto:cashforwork@mlgrd.gov.zm">Contact administrator</a></div>
       </div>
@@ -265,5 +255,35 @@
     <div>&copy; 2026 SMART Zambia Institute. All Rights Reserved</div>
   </footer>
 </div>
+<script>
+(function(){
+  var s = document.createElement('style');
+  s.textContent = [
+    '#kc-header,#kc-header-wrapper,',
+    '.pf-v5-c-login__header,.pf-v5-c-login__main-header,',
+    '.pf-v5-c-title,.pf-v5-c-brand,',
+    '[class*="pf-v5-c-login__header"],[class*="pf-v5-c-brand"]',
+    '{display:none!important;height:0!important;overflow:hidden!important;',
+    'padding:0!important;margin:0!important;border:none!important;}'
+  ].join('');
+  document.head.appendChild(s);
+
+  function hideKC(){
+    var sel = [
+      '#kc-header','#kc-header-wrapper',
+      '.pf-v5-c-login__header','.pf-v5-c-login__main-header',
+      '.pf-v5-c-title','.pf-v5-c-brand'
+    ];
+    sel.forEach(function(q){
+      document.querySelectorAll(q).forEach(function(el){
+        el.style.cssText='display:none!important;height:0!important;overflow:hidden!important;padding:0!important;margin:0!important;';
+      });
+    });
+  }
+  hideKC();
+  document.addEventListener('DOMContentLoaded', hideKC);
+  new MutationObserver(hideKC).observe(document.documentElement,{childList:true,subtree:true});
+})();
+</script>
 </#if>
 </@layout.registrationLayout>
